@@ -829,3 +829,83 @@ a.show-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px;
   .show-guide { font-size: 0.76rem; }
   .glass-box { padding: 30px 22px; }
 }
+
+/* ---------- 12. EXTRA RESPONSIVE · added on top, nothing above was changed ---------- */
+/* stop phones from enlarging text when turned sideways */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* notches + rounded corners: keep content inside the safe area (sideways phones) */
+.site-header { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.hero { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.site-footer {
+  padding-left: max(clamp(16px, 3vw, 44px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 3vw, 44px), env(safe-area-inset-right, 0px));
+  padding-bottom: calc(clamp(8px, 1.4vh, 14px) + env(safe-area-inset-bottom, 0px));
+}
+.panel {
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+}
+
+/* small tablets / big phones (601-760px): the full logo text + 3 links did not fit in the navbar */
+@media (min-width: 601px) and (max-width: 760px) {
+  .brand span { display: none; }
+}
+
+/* large desktop screens: a little more room, same layout */
+@media (min-width: 1600px) {
+  :root { --nav-height: 76px; }
+  .navbar, .hero-inner { width: min(1560px, 100% - 96px); }
+  .footer-inner { width: min(1560px, 100%); }
+  .nav-links a { font-size: 1.05rem; }
+  .hero h1 { font-size: clamp(1.6rem, min(8.4cqw, 6vh), 4.75rem); }
+  .hero-text, .search-bar, .popular { max-width: 600px; }
+  .hero-showcase { max-height: 720px; }
+  .showcase-scroll { --card-w: clamp(150px, 31cqw, 300px); }
+  .show-name { font-size: 1.15rem; }
+  .show-loc { font-size: 0.9rem; }
+  .show-guide { font-size: 0.88rem; }
+}
+
+/* short sideways phones wider than 900px (e.g. 932x430): allow scrolling instead of clipping */
+@media (min-width: 901px) and (max-height: 520px) {
+  html, body { height: auto; overflow-x: hidden; overflow-y: auto; }
+  main { flex: 1 0 auto; }
+  .hero { flex: 1 0 auto; min-height: 460px; }
+}
+
+/* very small phones (320-380px) */
+@media (max-width: 380px) {
+  .navbar { padding: 0 10px; gap: 6px; }
+  .brand b { font-size: 0.95rem; }
+  .nav-links { padding-left: 6px; }
+  .nav-links a { padding: 8px 6px; font-size: 0.8rem; }
+  .nav-links a::after { left: 5px; right: 5px; }
+  .hero-inner { width: calc(100% - 20px); }
+  .hero-label { font-size: 0.64rem; letter-spacing: 0.1em; }
+  .search-bar .btn-explore { padding: 10px 12px; }
+  .search-bar .btn-explore svg { display: none; }
+  .panel { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .glass-box, .glass-box.about-modal { padding: 22px 16px 18px; }
+  .footer-links a + a { margin-left: 20px; }
+}
+
+/* touch screens: finger-sized buttons, and 16px search text (stops iOS zooming in on focus) */
+@media (pointer: coarse) {
+  body#home .nav-links a { min-height: 44px; display: flex; align-items: center; }
+  .ctrl { width: 44px; height: 44px; margin-top: -22px; }
+  .panel-close { width: 44px; height: 44px; top: 10px; right: 10px; }
+  .search-bar input { font-size: 16px; }
+  .footer-links a { padding: 12px 0; }
+  .showcase-dots button { position: relative; }
+  .showcase-dots button::after { content: ""; position: absolute; inset: -12px -4px; }
+}
+
+/* touch screens have no hover: stop cards staying "lifted" after a tap */
+@media (hover: none) {
+  .show-card:hover { transform: scale(var(--s, 1)); }
+  .show-card:hover .photo img { transform: none; }
+  .about-card:hover { transform: none; }
+  .ctrl:hover:not(:disabled) { transform: none; }
+}

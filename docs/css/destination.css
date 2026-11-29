@@ -549,3 +549,62 @@ html, body.dest-page { height: 100%; overflow: hidden; }
   .rv, .dest-title .ch, .dest-title::after, .stars svg, .about-leaf { animation: none !important; opacity: 1; }
   .drops { display: none; }
 }
+
+/* ---------- 8. EXTRA RESPONSIVE · added on top, nothing above was changed ---------- */
+
+/* phones: size the page to the visible screen (browser address bar aware) */
+@supports (height: 1dvh) {
+  .dest-page { --u: min(1vw, 1.778dvh); }
+}
+@supports (height: 1dvh) {
+  @media (max-aspect-ratio: 5/4) {
+    .dest-page { --u: min(1vw, 0.76dvh); }
+  }
+}
+
+/* ultra-wide screens (wider than 16:9): keep the content in a centred 16:9 column */
+@media (min-aspect-ratio: 16/9) {
+  .dest-hero {
+    padding-left: calc(var(--u) * 6 + max(0px, (100% - var(--u) * 100) / 2));
+    padding-right: calc(var(--u) * 6 + max(0px, (100% - var(--u) * 100) / 2));
+  }
+  .dest-lower {
+    padding-left: calc(var(--u) * 5 + max(0px, (100% - var(--u) * 100) / 2));
+    padding-right: calc(var(--u) * 5 + max(0px, (100% - var(--u) * 100) / 2));
+  }
+}
+
+/* very narrow phones: the "Back to Destinations" text no longer fits, so show only the arrow */
+@media (max-width: 380px) {
+  .dest-page .nav-back { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .dest-page .nav-back .back-text { display: none; }
+  .dest-page .nav-back svg { width: 20px; height: 20px; }
+}
+
+/* touch screens: finger-sized links, no hover "lift" left behind after a tap */
+@media (pointer: coarse) {
+  .dest-page .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+}
+@media (hover: none) {
+  .info-card:hover { transform: none; border-color: var(--glass-border, rgba(255, 255, 255, 0.22)); box-shadow: 0 12px 30px rgba(2, 20, 15, 0.4); }
+  .img-card:hover { transform: none; box-shadow: 0 10px 24px rgba(20, 83, 45, 0.25); }
+}
+
+/* very short screens (sideways phones, tiny windows): the one-screen layout gets too cramped,
+   so the page may scroll here. Delete this whole block to keep one-screen at every height. */
+@media (max-height: 560px) and (min-aspect-ratio: 5/4) {
+  .dest-page { --u: clamp(5px, 1vw, 9px); }
+}
+@media (max-height: 560px) {
+  html:has(> body.dest-page) { height: auto; overflow-x: hidden; overflow-y: auto; }
+  body.dest-page { height: auto; min-height: 100svh; overflow: visible; display: block; }
+  .dest-screen { position: relative; inset: auto; display: block; flex: none; overflow: visible; }
+  .dest-hero { min-height: 100svh; }
+  .img-grid { flex: none; grid-template-rows: none; }
+  .img-card { aspect-ratio: 4 / 3; }
+  .dest-lower { padding-bottom: calc(var(--u) * 7); }
+  /* notches: keep content inside the safe area */
+  .dest-page .site-header { padding-left: max(calc(var(--u) * 3), env(safe-area-inset-left, 0px)); padding-right: max(calc(var(--u) * 3), env(safe-area-inset-right, 0px)); }
+  .dest-hero { padding-left: max(calc(var(--u) * 6), env(safe-area-inset-left, 0px)); padding-right: max(calc(var(--u) * 6), env(safe-area-inset-right, 0px)); }
+  .dest-lower { padding-left: max(calc(var(--u) * 5), env(safe-area-inset-left, 0px)); padding-right: max(calc(var(--u) * 5), env(safe-area-inset-right, 0px)); }
+}
