@@ -909,3 +909,55 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .about-card:hover { transform: none; }
   .ctrl:hover:not(:disabled) { transform: none; }
 }
+
+
+/* ---------- 13. CONTACT POPUP · extra styling (only affects the Contact popup) ---------- */
+.glass-box.contact-modal {
+  width: min(640px, 100%);
+  padding: 38px 38px 28px;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 226, 143, 0.35) transparent;
+}
+.glass-box.contact-modal h2 { font-size: 1.9rem; line-height: 1.15; letter-spacing: 0.02em; }
+.glass-box.contact-modal .contact-lead { font-size: 0.95rem; line-height: 1.65; opacity: 0.88; }
+
+/* contact cards */
+.contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0 18px; padding: 0; }
+.contact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 15px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(139, 226, 143, 0.18);
+  border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.contact-card:hover { transform: translateY(-3px); background: rgba(79, 209, 139, 0.12); border-color: rgba(139, 226, 143, 0.5); }
+.contact-card .about-icon { flex: none; margin-bottom: 0; }
+.contact-card > div { min-width: 0; }
+.contact-card h3 { margin-bottom: 4px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
+.contact-card a {
+  display: inline-block;
+  padding: 4px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--soft-white);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 3px;
+  transition: color 0.3s, text-decoration-color 0.3s;
+}
+.contact-card a:hover, .contact-card a:focus-visible { color: var(--lime); text-decoration-color: var(--lime); outline: none; }
+.glass-box.contact-modal .contact-note { font-size: 0.8rem; font-style: italic; text-align: center; opacity: 0.7; }
+
+@media (hover: none) { .contact-card:hover { transform: none; } }
+@media (max-width: 600px) {
+  .glass-box.contact-modal { padding: 26px 20px 22px; border-radius: 20px; }
+  .glass-box.contact-modal h2 { font-size: 1.45rem; padding-right: 30px; }
+  .contact-list { grid-template-columns: 1fr; gap: 10px; margin: 18px 0 14px; }
+}
+@media (max-width: 380px) { .glass-box.contact-modal { padding: 22px 16px 18px; } }
