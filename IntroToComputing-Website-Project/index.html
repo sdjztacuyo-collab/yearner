@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page info -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lakbay North Cotabato – Discover. Explore. Experience.</title>
+  <meta name="description" content="Discover waterfalls, mountains, lakes, and towns in North Cotabato (Cotabato Province), Philippines.">
+  <meta name="author" content="Derek Jhon Z. Tacuyo">
+  <meta name="keywords" content="HTML, CSS, Javascript, web dev, computer science">
+
+  <!-- Favicons (square images) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
+
+  <!-- Social share preview (replace URL with real site) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lakbay North Cotabato – Discover. Explore. Experience.">
+  <meta property="og:description" content="Discover waterfalls, mountains, lakes, and towns in North Cotabato, Philippines.">
+  <meta property="og:image" content="https://yourdomain.com/images/og-image.jpg">
+
+  <!-- Fonts + stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="home">
+
+  <!-- HOMEPAGE: Navigation bar -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Lakbay North Cotabato – home"><svg class="brand-mark" viewBox="0 0 48 28" width="44" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 26 17 5l7 9 5-6 17 18"/><path d="M13 12l4-3 3 4"/></svg><b>LAKBAY</b> <span>NORTH COTABATO</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOMEPAGE: Hero section (one screen) -->
+    <section class="hero">
+      <!-- Hero: background video + overlay -->
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero-fallback.jpg">
+        <source src="video/jj.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-watermark" aria-hidden="true">NORTH COTABATO</div>
+
+      <div class="hero-inner">
+
+        <!-- Hero: left side (title, text, search) -->
+        <div class="hero-copy">
+          <span class="hero-label"><i class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20 4C10 4 4 9 4 15c0 1.6.5 3 1.3 4.2C6.5 14 10 10.5 15 9c-4 2.5-6.7 6-7.8 11.2C9 20.6 10.5 21 12 21c6 0 8-6 8-17z"/></svg></i>DISCOVER THE BEAUTY</span>
+          <h1><span class="h1-top">LAKBAY</span><span class="h1-bottom">NORTH COTABATO</span></h1>
+          <p class="hero-text">Discover the hidden wonders of North Cotabato. Explore breathtaking waterfalls, majestic mountains, peaceful lakes, and unforgettable cultural experiences.</p>
+
+          <form class="search-bar" id="search" action="#" method="get" role="search">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" name="q" placeholder="What destination are you looking for?" aria-label="Search destinations">
+            <button class="btn-explore" type="submit">Explore <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+
+          <p class="popular">
+            <strong>Popular Destinations:</strong>
+            <a href="#asik-asik">Asik-Asik Falls</a>,
+            <a href="#lake-agco">Lake Agco</a>,
+            <a href="#carmen-eco-park">Carmen Eco-Park</a>,
+            <a href="#lake-venado">Lake Venado</a>.
+          </p>
+        </div>
+
+        <!-- Hero: right side (destination carousel) -->
+        <div class="hero-showcase">
+          <div class="showcase-head">
+            <h2 class="showcase-title">DESTINATIONS</h2>
+          </div>
+
+          <div class="showcase-stage">
+            <!-- Prev / next buttons -->
+            <button class="ctrl ctrl-prev" type="button" aria-label="Previous destination"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="ctrl ctrl-next" type="button" aria-label="Next destination"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <!-- Destination cards -->
+            <div class="showcase-scroll" tabindex="0" aria-label="Top destinations, scroll or drag horizontally">
+
+              <!-- Card: Asik-Asik Falls -->
+              <a class="show-card" id="asik-asik" href="asik-asik.html" aria-label="Asik-Asik Falls, Alamada, Cotabato – open destination page">
+                <div class="photo photo-asik1" role="img" aria-label="Curtain of water falling over a green cliff"><img src="images/images.jpg" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Asik-Asik Falls</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Alamada, Cotabato</p>
+                  <p class="show-guide">A wide curtain of water pouring from a moss-covered cliff face, reached by a scenic descent.</p>
+                </div>
+              </a>
+
+              <!-- Card: Lake Agco -->
+              <article class="show-card" id="lake-agco">
+                <div class="photo photo-lake" role="img" aria-label="Lake Agco"><img src="images/lakeagco.jpg" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Lake Agco</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Kidapawan City</p>
+                  <p class="show-guide">A calm highland lake, a peaceful stop for views and a slower pace.</p>
+                </div>
+              </article>
+
+              <!-- Card: Carmen Eco-Park -->
+              <article class="show-card" id="carmen-eco-park">
+                <div class="photo photo-mountain" role="img" aria-label="Carmen Eco-Park"><img src="images/carmen.png" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Carmen Eco-Park</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Carmen</p>
+                  <p class="show-guide">A peaceful outdoor escape with a spacious pavilion, wooden pathways, and beautiful green surroundings.</p>
+                </div>
+              </article>
+
+              <!-- Card: Salukot mountain -->
+              <article class="show-card" id="Salukot mountain">
+                <div class="photo photo-lake2" role="img" aria-label="Salukot mountain"><img src="images/salukot.jpg" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Salukot mountain</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Alamada, North Cotabato</p>
+                  <p class="show-guide">It is known for its beautiful mountain scenery, cool surroundings, and panoramic views</p>
+                </div>
+              </article>
+
+              <!-- Card: Midsayap Old Church -->
+              <article class="show-card" id="midsayap-church">
+                <div class="photo photo-heritage" role="img" aria-label="Midsayap Old Church"><img src="images/old church.jpg" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Midsayap Old Church</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Midsayap</p>
+                  <p class="show-guide">A heritage landmark in the heart of Midsayap and a window into the town's history.</p>
+                </div>
+              </article>
+
+              <!-- Card: Coco's Funville & Nature Park -->
+              <article class="show-card" id="Coco's Funville & Nature Park">
+                <div class="photo photo-river" role="img" aria-label="Coco's Funville & Nature Park"><img src="images/coco.jpg" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Coco's Funville & Nature Park</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Rangayen, Alamada</p>
+                  <p class="show-guide">A family-freindly destination in Alamada Cotabato, offering nature, adventure, and fun outdoor activities </p>
+                </div>
+              </article>
+
+              <!-- Card: Marbel River -->
+              <article class="show-card" id="marbel-river">
+                <div class="photo photo-river2" role="img" aria-label="Marbel River"><img src="images/marbel.jpg" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Marbel River</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Kidapawan City</p>
+                  <p class="show-guide">A clear-flowing river setting for a cool, relaxed riverside day.</p>
+                </div>
+              </article>
+
+              <!-- Card: Sitio Maupot -->
+              <article class="show-card" id="sitio-maupot">
+                <div class="photo photo-nature" role="img" aria-label="Sitio Maupot"><img src="images/Maupot.jpg" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Sitio Maupot</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Makilala</p>
+                  <p class="show-guide">An upland community setting for fresh air, trails and a taste of rural life.</p>
+                </div>
+              </article>
+
+              <!-- Card: Kulaman River, Arakan Valley -->
+              <article class="show-card" id="Kulaman River, Arakan Valley">
+                <div class="photo photo-valley" role="img" aria-label="Kulaman River, Arakan Valley"><img src="images/kulaman.jpg" alt=""></div>
+                <div class="show-info">
+                  <h3 class="show-name">Kulaman River, Arakan Valley</h3>
+                  <p class="show-loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Arakan</p>
+                  <p class="show-guide">Forested valley country in the southwest of the province, home to upland communities.</p>
+                </div>
+              </article>
+
+            </div>
+          </div>
+          <!-- Pagination dots (filled by JS) -->
+          <div class="showcase-dots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HOMEPAGE: About Us popup -->
+  <section class="panel" id="about" aria-labelledby="about-title">
+    <a class="panel-backdrop" href="#home" tabindex="-1" aria-hidden="true"></a>
+    <div class="glass-box about-modal">
+      <a class="panel-close" href="#home" aria-label="Close">&times;</a>
+      <span class="eyebrow">About Lakbay</span>
+      <h2 id="about-title">WHY <em>LAKBAY</em>?</h2>
+      <p class="about-lead">More than just a destination, Lakbay is an invitation to discover the beauty, culture, and stories of North Cotabato.</p>
+      <p class="about-text"><em>Lakbay</em> means journey in Filipino. Through this platform, we celebrate the breathtaking landscapes, hidden destinations, rich traditions, and welcoming communities that make North Cotabato special.</p>
+
+      <ul class="about-highlights">
+        <li class="about-card">
+          <span class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6-10 4 6 2-3 6 7z"/><circle cx="17" cy="6" r="1.6"/></svg></span>
+          <div>
+            <h3>Nature</h3>
+            <p>Discover breathtaking waterfalls, lakes, mountains, and landscapes.</p>
+          </div>
+        </li>
+        <li class="about-card">
+          <span class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span>
+          <div>
+            <h3>Culture</h3>
+            <p>Experience local traditions, heritage, and meaningful stories.</p>
+          </div>
+        </li>
+        <li class="about-card">
+          <span class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/></svg></span>
+          <div>
+            <h3>Community</h3>
+            <p>Celebrate the people and communities of North Cotabato.</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="about-closing">Every destination has a story. Let your journey begin here.</p>
+
+      <hr class="about-divider">
+
+      <div class="about-author">
+        <!-- Profile icon (to use a photo, replace <svg> with <img src="images/derek.jpg" alt="...">) -->
+        <span class="author-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></span>
+        <div class="author-text">
+          <span class="author-role">Website Developer &amp; Author</span>
+          <strong class="author-name">Mr. Derek Jhon Z. Tacuyo</strong>
+          <span class="author-title">Creator of Lakbay North Cotabato</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOMEPAGE: Contact popup -->
+  <section class="panel" id="contact" aria-labelledby="contact-title">
+    <a class="panel-backdrop" href="#home" tabindex="-1" aria-hidden="true"></a>
+    <div class="glass-box">
+      <a class="panel-close" href="#home" aria-label="Close">&times;</a>
+      <span class="eyebrow">Contact</span>
+      <h2 id="contact-title">PLAN YOUR VISIT</h2>
+      <p>For permits, guides and the latest travel advisories, please coordinate with the Cotabato Provincial Tourism Office and the local government unit of the town you plan to visit.</p>
+    </div>
+  </section>
+
+  <!-- HOMEPAGE: Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <a class="footer-brand" href="#home" aria-label="Lakbay North Cotabato – back to top">
+        <svg class="footer-mark" viewBox="0 0 64 36" width="54" height="31" fill="none" aria-hidden="true">
+          <path d="M2 34 20 8l9 12 7-9 18 23" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 18l4-4 4 5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 4c-7 0-12 4-12 9 0 3 2 5 4 6 1-5 4-8 8-9-3 2-5 5-6 8 7 1 10-5 6-14z" fill="#8BE28F"/>
+        </svg>
+        <span class="footer-name"><b>LAKBAY</b><span>NORTH COTABATO</span></span>
+      </a>
+
+      <span class="footer-divider" aria-hidden="true"></span>
+
+      <ul class="footer-social" aria-label="Social media">
+        <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.9c0-.8.2-1.2 1.4-1.2H17V2.1C16.7 2.1 15.7 2 14.6 2 12.1 2 10.4 3.5 10.4 6.3v2.2H8v3.6h2.4V22H14v-9.9h2.6l.4-3.6H14z"/></svg></a></li>
+        <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></li>
+        <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+      </ul>
+
+      <span class="footer-divider" aria-hidden="true"></span>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#home">Explore</a>
+        <a href="#about">Discover</a>
+        <a href="#contact">Support Local</a>
+      </nav>
+
+      <span class="footer-divider" aria-hidden="true"></span>
+
+      <p class="footer-copy">&copy; 2026 Lakbay North Cotabato. All Rights Reserved.</p>
+
+    </div>
+  </footer>
+  <!-- Homepage script -->
+  <script src="js/animated.js" defer></script>
+</body>
+</html>
