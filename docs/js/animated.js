@@ -16,6 +16,14 @@
     if (e.key === 'Escape' && document.querySelector('.panel:target')) location.hash = '#home';
   });
 
+  /* ---------- 2b. Missing destination photos -> "Add photo" box (destination pages) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.img-card img, .about-photo img'), function (img) {
+    var box = img.parentNode;
+    function fail() { box.classList.add('is-empty'); }
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  });
+
   /* ---------- 3. Carousel setup (homepage) ---------- */
   var scroller = document.querySelector('.showcase-scroll');
   if (!scroller) return;
